@@ -12,17 +12,28 @@ The Dazzle-owned source artwork is `dazzle-desktop.svg`. The inherited SVG filen
 `org.prismlauncher.PrismLauncher.svg` is retained as a compatibility resource name;
 the CMake configuration copies the Dazzle artwork to that expected build resource.
 
-Run `genicons.sh` from this directory to regenerate platform icon assets. It uses:
+Run the generator with:
 
-- **Inkscape** to render PNG sizes from the SVG source.
-- **icotool** to assemble the Windows ICO.
-- **oxipng** to optimize generated PNG files.
-- **iconutil** (macOS only) to assemble the macOS ICNS.
+```bash
+bash program_info/genicons.sh
+```
 
-Inkscape is required for the Linux 256px PNG. Windows and macOS icon generation
-also requires the additional tools listed above. Install the tools for the target
-platform before running the script. The script updates the shared launcher theme
-SVG as well.
+The script resolves its own directory, so it can be launched from the repository root
+or another working directory. It requires **Inkscape** for the Linux 256px PNG. If
+the relevant tools are installed, it also generates:
+
+- **Windows ICO:** Inkscape, `icotool`, and `oxipng`.
+- **macOS ICNS:** Inkscape, `iconutil` (provided by macOS), and `oxipng`.
+
+Platform-specific formats are skipped when their platform tools are unavailable.
+The script exits with an error if Inkscape or the source SVG is missing. It also
+updates the shared launcher theme SVG.
+
+**Build integration status:** the normal multi-platform build workflow does not yet
+invoke this generator automatically. Generated platform icon files must therefore
+be produced and verified as part of a future packaging-integration change; the
+branding validation workflow currently checks source files and generator syntax,
+not the final packaged icon binaries.
 
 ## Compatibility note
 
