@@ -12,30 +12,33 @@ The Dazzle-owned source artwork is `dazzle-desktop.svg`. The inherited SVG filen
 `org.prismlauncher.PrismLauncher.svg` is retained as a compatibility resource name;
 the CMake configuration copies the Dazzle artwork to that expected build resource.
 
-Run the generator with:
+Run the generator with an explicit platform target:
 
 ```bash
-bash program_info/genicons.sh
+bash program_info/genicons.sh linux
+bash program_info/genicons.sh windows
+bash program_info/genicons.sh macos
 ```
 
 The script resolves its own directory, so it can be launched from the repository root
-or another working directory. It requires **Inkscape** for the Linux 256px PNG. If
-the relevant tools are installed, it also generates:
+or another working directory. Each target requires **Inkscape** to rasterize the
+source SVG:
 
-- **Windows ICO:** Inkscape, `icotool`, and `oxipng`.
-- **macOS ICNS:** Inkscape, `iconutil` (provided by macOS), and `oxipng`.
+- **Linux:** generates the AppID-compatible 256px PNG.
+- **Windows:** generates a multi-size ICO using Python and Pillow.
+- **macOS:** generates an ICNS using `iconutil` (provided by macOS) and `oxipng`.
 
-Platform-specific formats are skipped when their platform tools are unavailable.
-The script exits with an error if Inkscape or the source SVG is missing. It also
-updates the shared launcher theme SVG.
+The `all` target remains available for local development and generates formats
+supported by the current host. The script exits with an error when a requested
+target's required tools are missing. Every target also updates the shared launcher
+theme SVG.
 
-**Build integration status:** the Desktop build workflow now installs Inkscape and
-runs this generator before CMake configuration on Linux and macOS. Linux generates
-the 256px PNG used by the package; macOS generates the ICNS resource. Windows ICO
-generation is not yet wired into the Windows CI environment, so the inherited ICO
-resource remains in use there until its generator dependencies are integrated.
+**Build integration status:** the Desktop build workflow now generates the platform
+icon before CMake configuration on all three operating-system families. Linux
+installs Inkscape and generates the PNG; macOS installs Inkscape and oxipng and
+generates ICNS; Windows sets up Python/Pillow, installs Inkscape, and generates ICO.
 The branding validation workflow checks source files, generator syntax, and
-workflow wiring; it does not by itself verify the final packaged icon binaries.
+workflow wiring; successful build jobs are still required to verify packaged outputs.
 
 ## Compatibility note
 
