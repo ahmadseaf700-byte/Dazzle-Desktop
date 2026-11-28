@@ -109,6 +109,25 @@ jobs:
           qt-version: ${{ matrix.qt-version }}
 
       ##
+      # BRANDING ASSETS
+      ##
+
+      - name: Install Linux icon tooling and generate Dazzle icon
+        if: ${{ runner.os == 'Linux' }}
+        shell: bash
+        run: |
+          sudo apt-get -y update
+          sudo apt-get -y install inkscape
+          bash program_info/genicons.sh
+
+      - name: Install macOS icon tooling and generate Dazzle icon
+        if: ${{ runner.os == 'macOS' }}
+        shell: bash
+        run: |
+          brew install inkscape oxipng
+          bash program_info/genicons.sh
+
+      ##
       # BUILD
       ##
 
