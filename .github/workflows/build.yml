@@ -118,7 +118,7 @@ jobs:
         run: |
           sudo apt-get -y update
           sudo apt-get -y install inkscape
-          bash program_info/genicons.sh
+          bash program_info/genicons.sh linux
 
       - name: Install macOS icon tooling and generate Dazzle icon
         if: ${{ runner.os == 'macOS' }}
