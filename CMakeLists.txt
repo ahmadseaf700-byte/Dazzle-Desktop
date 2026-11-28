@@ -451,22 +451,29 @@ if(UNIX AND APPLE)
             set(GENERATED_ASSETS_CAR "${ASSETS_OUT_DIR}/Assets.car")
             set(ICON_SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/${Launcher_Branding_MAC_ICON}")
 
-            add_custom_command(
-                OUTPUT "${GENERATED_ASSETS_CAR}"
-                COMMAND ${ACTOOL_EXE} "${ICON_SOURCE}"
-                        --compile "${ASSETS_OUT_DIR}"
-                        --output-partial-info-plist /dev/null
-                        --app-icon ${Launcher_Name}
-                        --enable-on-demand-resources NO
-                        --target-device mac
-                        --minimum-deployment-target ${CMAKE_OSX_DEPLOYMENT_TARGET}
-                        --platform macosx
-                DEPENDS "${ICON_SOURCE}"
-                COMMENT "Compiling asset catalog (${ICON_SOURCE})"
-                VERBATIM
-            )
-            add_custom_target(compile_assets ALL DEPENDS "${GENERATED_ASSETS_CAR}")
-            install(FILES "${GENERATED_ASSETS_CAR}" DESTINATION "${RESOURCES_DEST_DIR}")
+            # Icon Composer bundles are optional. The current branding generator
+            # creates the backwards-compatible ICNS file, but does not yet create
+            # the newer .icon bundle consumed by actool on Xcode 26+.
+            if(EXISTS "${ICON_SOURCE}")
+                add_custom_command(
+                    OUTPUT "${GENERATED_ASSETS_CAR}"
+                    COMMAND ${ACTOOL_EXE} "${ICON_SOURCE}"
+                            --compile "${ASSETS_OUT_DIR}"
+                            --output-partial-info-plist /dev/null
+                            --app-icon ${Launcher_Name}
+                            --enable-on-demand-resources NO
+                            --target-device mac
+                            --minimum-deployment-target ${CMAKE_OSX_DEPLOYMENT_TARGET}
+                            --platform macosx
+                    DEPENDS "${ICON_SOURCE}"
+                    COMMENT "Compiling asset catalog (${ICON_SOURCE})"
+                    VERBATIM
+                )
+                add_custom_target(compile_assets ALL DEPENDS "${GENERATED_ASSETS_CAR}")
+                install(FILES "${GENERATED_ASSETS_CAR}" DESTINATION "${RESOURCES_DEST_DIR}")
+            else()
+                message(STATUS "Icon Composer source not present; using the generated ICNS fallback.")
+            endif()
         else()
             message(WARNING "Xcode ${XCODE_VERSION} is too old. Minimum required version is 26.0. Not compiling liquid glass icons.")
         endif()

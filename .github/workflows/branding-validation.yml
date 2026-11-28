@@ -1,0 +1,120 @@
+name: Branding validation
+
+on:
+  pull_request:
+    paths:
+      - "program_info/**"
+      - ".github/workflows/branding-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-branding:
+    name: Validate Dazzle branding sources
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Install icon generation dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes inkscape
+
+      - name: Setup Python for ICO validation
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install Pillow
+        run: python -m pip install --disable-pip-version-check Pillow
+
+      - name: Generate and validate Linux PNG and Windows ICO
+        run: |
+          bash program_info/genicons.sh linux
+          bash program_info/genicons.sh windows
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+
+          png = Path("program_info/org.prismlauncher.PrismLauncher_256.png")
+          ico = Path("program_info/prismlauncher.ico")
+          assert png.is_file() and png.stat().st_size > 0, "Linux PNG missing or empty"
+          assert ico.is_file() and ico.stat().st_size > 0, "Windows ICO missing or empty"
+
+          with Image.open(png) as image:
+              assert image.size == (256, 256), f"Unexpected Linux icon size: {image.size}"
+              assert image.format == "PNG", f"Unexpected Linux icon format: {image.format}"
+
+          with Image.open(ico) as image:
+              assert image.format == "ICO", f"Unexpected Windows icon format: {image.format}"
+              sizes = set(image.info.get("sizes", []))
+              assert (256, 256) in sizes, f"256px ICO size missing: {sizes}"
+
+          print("Generated Linux PNG and Windows ICO validated successfully.")
+          PY
+
+      - name: Check icon generator shell syntax
+        run: bash -n program_info/genicons.sh
+
+      - name: Validate SVG and metadata XML
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          files = [
+              Path("program_info/dazzle-desktop.svg"),
+              Path("program_info/org.prismlauncher.PrismLauncher.svg"),
+              Path("branding/DAZZLE-MARK.svg"),
+              Path("program_info/org.prismlauncher.PrismLauncher.metainfo.xml.in"),
+          ]
+          for path in files:
+              ET.parse(path)
+              print(f"XML OK: {path}")
+          PY
+
+      - name: Check generated icon filenames match CMake configuration
+        run: |
+          grep -Fq 'set(Launcher_PNG_256 "program_info/${Launcher_AppID}_256.png" PARENT_SCOPE)' program_info/CMakeLists.txt
+          grep -Fq 'LAUNCHER_APPID="org.prismlauncher.PrismLauncher"' program_info/genicons.sh
+          grep -Fq '"${LAUNCHER_APPID}_256.png"' program_info/genicons.sh
+          grep -Fq 'iconutil -c icns "$iconset" -o prismlauncher.icns' program_info/genicons.sh
+          grep -Fq 'TARGET="${1:-all}"' program_info/genicons.sh
+          grep -Fq 'format="ICO"' program_info/genicons.sh
+          grep -Fq 'bash program_info/genicons.sh linux' .github/workflows/build.yml
+          grep -Fq 'bash program_info/genicons.sh macos' .github/workflows/build.yml
+          grep -Fq 'bash program_info/genicons.sh windows' .github/workflows/build.yml
+          grep -Fq 'Setup Python for Windows icon generation' .github/workflows/build.yml
+          grep -Fq 'Install Windows icon tooling' .github/workflows/build.yml
+          grep -Fq 'Generate Windows Dazzle ICO' .github/workflows/build.yml
+          grep -Fq 'set -euo pipefail' program_info/genicons.sh
+          grep -Fq 'test -s prismlauncher.ico' program_info/genicons.sh
+          grep -Fq 'test -s prismlauncher.icns' program_info/genicons.sh
+          test -s program_info/dazzle-desktop.svg
+          echo "Branding paths and expected output names are consistent."
+
+  validate-macos-icon:
+    name: Validate generated macOS ICNS
+    runs-on: macos-26
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Install macOS icon tooling
+        run: brew install inkscape oxipng
+
+      - name: Generate and validate Dazzle ICNS
+        run: |
+          bash program_info/genicons.sh macos
+          test -s program_info/prismlauncher.icns
+          mkdir -p "$RUNNER_TEMP/dazzle-icns-roundtrip.iconset"
+          iconutil -c iconset -o "$RUNNER_TEMP/dazzle-icns-roundtrip.iconset" program_info/prismlauncher.icns
+          test -s "$RUNNER_TEMP/dazzle-icns-roundtrip.iconset/icon_512x512@2x.png"
+          echo "Generated macOS ICNS is present and readable."
