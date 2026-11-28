@@ -44,9 +44,17 @@ jobs:
           grep -Fq 'LAUNCHER_APPID="org.prismlauncher.PrismLauncher"' program_info/genicons.sh
           grep -Fq '"${LAUNCHER_APPID}_256.png"' program_info/genicons.sh
           grep -Fq 'iconutil -c icns "$iconset" -o prismlauncher.icns' program_info/genicons.sh
+          grep -Fq 'TARGET="${1:-all}"' program_info/genicons.sh
+          grep -Fq 'format="ICO"' program_info/genicons.sh
+          grep -Fq 'bash program_info/genicons.sh linux' .github/workflows/build.yml
+          grep -Fq 'bash program_info/genicons.sh macos' .github/workflows/build.yml
+          grep -Fq 'bash program_info/genicons.sh windows' .github/workflows/build.yml
+          grep -Fq 'Setup Python for Windows icon generation' .github/workflows/build.yml
+          grep -Fq 'Install Windows icon tooling' .github/workflows/build.yml
+          grep -Fq 'Generate Windows Dazzle ICO' .github/workflows/build.yml
           grep -Fq 'set -euo pipefail' program_info/genicons.sh
-          grep -Fq 'bash program_info/genicons.sh' .github/workflows/build.yml
-          grep -Fq 'Install Linux icon tooling and generate Dazzle icon' .github/workflows/build.yml
-          grep -Fq 'Install macOS icon tooling and generate Dazzle icon' .github/workflows/build.yml
+          test -s program_info/prismlauncher.ico || true
+          grep -Fq 'test -s prismlauncher.ico' program_info/genicons.sh
+          grep -Fq 'test -s prismlauncher.icns' program_info/genicons.sh
           test -s program_info/dazzle-desktop.svg
           echo "Branding paths and expected output names are consistent."
