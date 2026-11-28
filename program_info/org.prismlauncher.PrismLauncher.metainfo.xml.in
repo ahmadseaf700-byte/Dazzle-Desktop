@@ -3,8 +3,8 @@
   <id>@Launcher_AppID@</id>
   <name>Dazzle Desktop</name>
   <summary>Dazzle's desktop launcher for managing Minecraft installations</summary>
-  <developer id="org.prismlauncher">
-    <name>Prism Launcher Contributors</name>
+  <developer>
+    <name>Dazzle Desktop Contributors</name>
   </developer>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-only</project_license>
@@ -29,11 +29,11 @@
   </releases>
   <url type="homepage">https://github.com/ahmadseaf700-byte/Dazzle-Desktop</url>
   <url type="bugtracker">https://github.com/ahmadseaf700-byte/Dazzle-Desktop/issues</url>
-  <url type="faq">https://github.com/ahmadseaf700-byte/Dazzle-Desktopwiki/overview/faq/</url>
-  <url type="help">https://github.com/ahmadseaf700-byte/Dazzle-Desktopwiki/</url>
+  <url type="faq">https://github.com/ahmadseaf700-byte/Dazzle-Desktop/wiki</url>
+  <url type="help">https://github.com/ahmadseaf700-byte/Dazzle-Desktop/wiki</url>
   <url type="donation">https://github.com/ahmadseaf700-byte/Dazzle-Desktop</url>
   <url type="translate">https://github.com/ahmadseaf700-byte/Dazzle-Desktop</url>
-  <url type="contact">https://github.com/ahmadseaf700-byte/Dazzle-Desktopdiscord</url>
+  <url type="contact">https://github.com/ahmadseaf700-byte/Dazzle-Desktop/discussions</url>
   <url type="vcs-browser">https://github.com/ahmadseaf700-byte/Dazzle-Desktop</url>
   <url type="contribute">https://github.com/ahmadseaf700-byte/Dazzle-Desktop/blob/develop/CONTRIBUTING.md</url>
   <content_rating type="oars-1.1">
