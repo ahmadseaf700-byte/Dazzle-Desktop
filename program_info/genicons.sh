@@ -12,6 +12,13 @@ svg2png() {
     inkscape -w "$width" -h "$height" -o "$output_file" "$input_file"
 }
 
+# Linux scalable icon is installed separately; generate the packaged 256px variant too.
+if command -v "inkscape"; then
+    svg2png "${DAZZLE_ICON}" "${LAUNCHER_APPID}_256.png" 256 256
+else
+    echo "ERROR: Linux 256px PNG was NOT generated; inkscape is required." >&2
+fi
+
 if command -v "inkscape" && command -v "icotool" && command -v "oxipng"; then
     # Windows ICO
     d=$(mktemp -d)
