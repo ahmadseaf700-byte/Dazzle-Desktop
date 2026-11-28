@@ -29,11 +29,13 @@ Platform-specific formats are skipped when their platform tools are unavailable.
 The script exits with an error if Inkscape or the source SVG is missing. It also
 updates the shared launcher theme SVG.
 
-**Build integration status:** the normal multi-platform build workflow does not yet
-invoke this generator automatically. Generated platform icon files must therefore
-be produced and verified as part of a future packaging-integration change; the
-branding validation workflow currently checks source files and generator syntax,
-not the final packaged icon binaries.
+**Build integration status:** the Desktop build workflow now installs Inkscape and
+runs this generator before CMake configuration on Linux and macOS. Linux generates
+the 256px PNG used by the package; macOS generates the ICNS resource. Windows ICO
+generation is not yet wired into the Windows CI environment, so the inherited ICO
+resource remains in use there until its generator dependencies are integrated.
+The branding validation workflow checks source files, generator syntax, and
+workflow wiring; it does not by itself verify the final packaged icon binaries.
 
 ## Compatibility note
 
