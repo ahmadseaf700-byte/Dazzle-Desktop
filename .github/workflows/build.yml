@@ -125,7 +125,29 @@ jobs:
         shell: bash
         run: |
           brew install inkscape oxipng
-          bash program_info/genicons.sh
+          bash program_info/genicons.sh macos
+
+      - name: Setup Python for Windows icon generation
+        if: ${{ runner.os == 'Windows' }}
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install Windows icon tooling
+        if: ${{ runner.os == 'Windows' }}
+        shell: pwsh
+        run: |
+          choco install inkscape --yes --no-progress
+          $inkscape = Get-ChildItem "$env:ProgramFiles\\Inkscape" -Filter inkscape.exe -Recurse | Select-Object -First 1
+          if (-not $inkscape) { throw "Inkscape executable was not found after installation." }
+          $inkscape.DirectoryName | Out-File -FilePath $env:GITHUB_PATH -Append
+          python -m pip install --disable-pip-version-check Pillow
+
+      - name: Generate Windows Dazzle ICO
+        if: ${{ runner.os == 'Windows' }}
+        shell: bash
+        run: |
+          bash program_info/genicons.sh windows
 
       ##
       # BUILD
