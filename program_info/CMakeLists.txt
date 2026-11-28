@@ -50,7 +50,8 @@ configure_file(${Launcher_APP_BINARY_NAME}.rc.in ${Launcher_APP_BINARY_NAME}.rc 
 configure_file(${Launcher_APP_BINARY_NAME}.qrc.in ${Launcher_APP_BINARY_NAME}.qrc @ONLY)
 configure_file(${Launcher_APP_BINARY_NAME}.manifest.in ${Launcher_APP_BINARY_NAME}.manifest @ONLY)
 configure_file(${Launcher_APP_BINARY_NAME}.ico ${Launcher_APP_BINARY_NAME}.ico COPYONLY)
-configure_file(${Launcher_SVGFileName} ${Launcher_SVGFileName} COPYONLY)
+# Use the Dazzle-owned SVG source while keeping the inherited installed filename for compatibility.
+configure_file("${CMAKE_CURRENT_SOURCE_DIR}/dazzle-desktop.svg" "${CMAKE_CURRENT_BINARY_DIR}/${Launcher_SVGFileName}" COPYONLY)
 configure_file(${Launcher_AppID}.mime.xml ${Launcher_AppID}.xml COPYONLY)
 
 if(MSVC)
