@@ -1,6 +1,7 @@
 #!/bin/bash
 
 LAUNCHER_APPID="org.prismlauncher.PrismLauncher"
+DAZZLE_ICON="dazzle-desktop.svg"
 
 svg2png() {
     input_file="$1"
@@ -15,13 +16,13 @@ if command -v "inkscape" && command -v "icotool" && command -v "oxipng"; then
     # Windows ICO
     d=$(mktemp -d)
 
-    svg2png ${LAUNCHER_APPID}.svg "$d/prismlauncher_16.png" 16 16
-    svg2png ${LAUNCHER_APPID}.svg "$d/prismlauncher_24.png" 24 24
-    svg2png ${LAUNCHER_APPID}.svg "$d/prismlauncher_32.png" 32 32
-    svg2png ${LAUNCHER_APPID}.svg "$d/prismlauncher_48.png" 48 48
-    svg2png ${LAUNCHER_APPID}.svg "$d/prismlauncher_64.png" 64 64
-    svg2png ${LAUNCHER_APPID}.svg "$d/prismlauncher_128.png" 128 128
-    svg2png ${LAUNCHER_APPID}.svg "$d/prismlauncher_256.png" 256 256
+    svg2png ${DAZZLE_ICON} "$d/prismlauncher_16.png" 16 16
+    svg2png ${DAZZLE_ICON} "$d/prismlauncher_24.png" 24 24
+    svg2png ${DAZZLE_ICON} "$d/prismlauncher_32.png" 32 32
+    svg2png ${DAZZLE_ICON} "$d/prismlauncher_48.png" 48 48
+    svg2png ${DAZZLE_ICON} "$d/prismlauncher_64.png" 64 64
+    svg2png ${DAZZLE_ICON} "$d/prismlauncher_128.png" 128 128
+    svg2png ${DAZZLE_ICON} "$d/prismlauncher_256.png" 256 256
 
     oxipng --opt max --strip all --alpha --interlace 0 "$d/prismlauncher_"*".png"
 
@@ -46,16 +47,16 @@ if command -v "inkscape" && command -v "iconutil" && command -v "oxipng"; then
 
     mkdir -p "$d"
 
-    svg2png ${LAUNCHER_APPID}.bigsur.svg "$d/icon_16x16.png" 16 16
-    svg2png ${LAUNCHER_APPID}.bigsur.svg "$d/icon_16x16@2x.png" 32 32
-    svg2png ${LAUNCHER_APPID}.bigsur.svg "$d/icon_32x32.png" 32 32
-    svg2png ${LAUNCHER_APPID}.bigsur.svg "$d/icon_32x32@2x.png" 64 64
-    svg2png ${LAUNCHER_APPID}.bigsur.svg "$d/icon_128x128.png" 128 128
-    svg2png ${LAUNCHER_APPID}.bigsur.svg "$d/icon_128x128@2x.png" 256 256
-    svg2png ${LAUNCHER_APPID}.bigsur.svg "$d/icon_256x256.png" 256 256
-    svg2png ${LAUNCHER_APPID}.bigsur.svg "$d/icon_256x256@2x.png" 512 512
-    svg2png ${LAUNCHER_APPID}.bigsur.svg "$d/icon_512x512.png" 512 512
-    svg2png ${LAUNCHER_APPID}.bigsur.svg "$d/icon_512x512@2x.png" 1024 1024
+    svg2png ${DAZZLE_ICON} "$d/icon_16x16.png" 16 16
+    svg2png ${DAZZLE_ICON} "$d/icon_16x16@2x.png" 32 32
+    svg2png ${DAZZLE_ICON} "$d/icon_32x32.png" 32 32
+    svg2png ${DAZZLE_ICON} "$d/icon_32x32@2x.png" 64 64
+    svg2png ${DAZZLE_ICON} "$d/icon_128x128.png" 128 128
+    svg2png ${DAZZLE_ICON} "$d/icon_128x128@2x.png" 256 256
+    svg2png ${DAZZLE_ICON} "$d/icon_256x256.png" 256 256
+    svg2png ${DAZZLE_ICON} "$d/icon_256x256@2x.png" 512 512
+    svg2png ${DAZZLE_ICON} "$d/icon_512x512.png" 512 512
+    svg2png ${DAZZLE_ICON} "$d/icon_512x512@2x.png" 1024 1024
 
     oxipng --opt max --strip all --alpha --interlace 0 "$d/icon_"*".png"
 
@@ -67,4 +68,4 @@ else
 fi
 
 # replace icon in themes
-cp -v ${LAUNCHER_APPID}.svg "../launcher/resources/multimc/scalable/launcher.svg"
+cp -v "${DAZZLE_ICON}" "../launcher/resources/multimc/scalable/launcher.svg"
