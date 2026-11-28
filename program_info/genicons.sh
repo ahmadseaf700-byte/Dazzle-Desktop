@@ -25,6 +25,8 @@ svg2png() {
 }
 
 test -s "$DAZZLE_ICON"
+# Keep the inherited runtime resource path while replacing its artwork.
+cp -v "$DAZZLE_ICON" "../launcher/resources/multimc/scalable/launcher.svg"
 
 case "$TARGET" in
     linux)
@@ -102,7 +104,6 @@ PY
         if command -v iconutil >/dev/null 2>&1 && command -v oxipng >/dev/null 2>&1; then
             bash "$SCRIPT_DIR/genicons.sh" macos
         fi
-        cp -v "$DAZZLE_ICON" "../launcher/resources/multimc/scalable/launcher.svg"
         ;;
 
     *)
