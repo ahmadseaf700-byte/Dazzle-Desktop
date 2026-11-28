@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">Dazzle crystal mark</title><desc id="desc">A faceted crystal emblem in cyan, electric blue and violet.</desc>
+<defs>
+<linearGradient id="edge" x1="70" y1="70" x2="440" y2="450" gradientUnits="userSpaceOnUse"><stop stop-color="#67F5FF"/><stop offset=".5" stop-color="#398BFF"/><stop offset="1" stop-color="#A56BFF"/></linearGradient>
+<linearGradient id="top" x1="150" y1="70" x2="360" y2="190" gradientUnits="userSpaceOnUse"><stop stop-color="#D8FFFF"/><stop offset=".55" stop-color="#56DFFF"/><stop offset="1" stop-color="#548BFF"/></linearGradient>
+<linearGradient id="left" x1="120" y1="150" x2="250" y2="430" gradientUnits="userSpaceOnUse"><stop stop-color="#6CF4FF"/><stop offset="1" stop-color="#2478E8"/></linearGradient>
+<linearGradient id="right" x1="270" y1="170" x2="400" y2="420" gradientUnits="userSpaceOnUse"><stop stop-color="#438CFF"/><stop offset="1" stop-color="#A66BFF"/></linearGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="12"/></filter></defs>
+<path d="M256 48 420 142 402 336 256 464 110 336 92 142 256 48Z" fill="none" stroke="url(#edge)" stroke-width="22" opacity=".4" filter="url(#glow)"/>
+<path d="M256 62 399 144 380 334 256 450 132 334 113 144 256 62Z" fill="#0A1226" fill-opacity=".16" stroke="url(#edge)" stroke-width="12" stroke-linejoin="round"/>
+<path d="m256 82 111 64-111 46-111-46 111-64Z" fill="url(#top)"/>
+<path d="m145 146 111 46-124 142Z" fill="url(#left)" opacity=".88"/>
+<path d="m367 146 13 188-124-142 111-46Z" fill="url(#right)" opacity=".94"/>
+<path d="m132 334 124-142v258L132 334Z" fill="url(#left)"/><path d="m256 192 124 142-124 116V192Z" fill="url(#right)"/></svg>
