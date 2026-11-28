@@ -1,0 +1,48 @@
+name: Branding validation
+
+on:
+  pull_request:
+    paths:
+      - "program_info/**"
+      - ".github/workflows/branding-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-branding:
+    name: Validate Dazzle branding sources
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check icon generator shell syntax
+        run: bash -n program_info/genicons.sh
+
+      - name: Validate SVG and metadata XML
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          files = [
+              Path("program_info/dazzle-desktop.svg"),
+              Path("program_info/org.prismlauncher.PrismLauncher.svg"),
+              Path("branding/DAZZLE-MARK.svg"),
+              Path("program_info/org.prismlauncher.PrismLauncher.metainfo.xml.in"),
+          ]
+          for path in files:
+              ET.parse(path)
+              print(f"XML OK: {path}")
+          PY
+
+      - name: Check generated icon filenames match CMake configuration
+        run: |
+          grep -Fq 'set(Launcher_PNG_256 "program_info/${Launcher_AppID}_256.png" PARENT_SCOPE)' program_info/CMakeLists.txt
+          grep -Fq 'LAUNCHER_APPID="org.prismlauncher.PrismLauncher"' program_info/genicons.sh
+          grep -Fq '"${LAUNCHER_APPID}_256.png"' program_info/genicons.sh
+          grep -Fq 'iconutil -c icns "$d" -o "prismlauncher.icns"' program_info/genicons.sh
+          test -s program_info/dazzle-desktop.svg
+          echo "Branding paths and expected output names are consistent."
