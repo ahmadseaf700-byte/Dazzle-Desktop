@@ -114,5 +114,7 @@ jobs:
         run: |
           bash program_info/genicons.sh macos
           test -s program_info/prismlauncher.icns
-          iconutil -l program_info/prismlauncher.icns
+          mkdir -p "$RUNNER_TEMP/dazzle-icns-roundtrip.iconset"
+          iconutil -c iconset -o "$RUNNER_TEMP/dazzle-icns-roundtrip.iconset" program_info/prismlauncher.icns
+          test -s "$RUNNER_TEMP/dazzle-icns-roundtrip.iconset/icon_512x512@2x.png"
           echo "Generated macOS ICNS is present and readable."
