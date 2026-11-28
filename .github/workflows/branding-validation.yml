@@ -97,3 +97,22 @@ jobs:
           grep -Fq 'test -s prismlauncher.icns' program_info/genicons.sh
           test -s program_info/dazzle-desktop.svg
           echo "Branding paths and expected output names are consistent."
+
+  validate-macos-icon:
+    name: Validate generated macOS ICNS
+    runs-on: macos-26
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Install macOS icon tooling
+        run: brew install inkscape oxipng
+
+      - name: Generate and validate Dazzle ICNS
+        run: |
+          bash program_info/genicons.sh macos
+          test -s program_info/prismlauncher.icns
+          iconutil -l program_info/prismlauncher.icns
+          echo "Generated macOS ICNS is present and readable."
