@@ -43,6 +43,10 @@ jobs:
           grep -Fq 'set(Launcher_PNG_256 "program_info/${Launcher_AppID}_256.png" PARENT_SCOPE)' program_info/CMakeLists.txt
           grep -Fq 'LAUNCHER_APPID="org.prismlauncher.PrismLauncher"' program_info/genicons.sh
           grep -Fq '"${LAUNCHER_APPID}_256.png"' program_info/genicons.sh
-          grep -Fq 'iconutil -c icns "$d" -o "prismlauncher.icns"' program_info/genicons.sh
+          grep -Fq 'iconutil -c icns "$iconset" -o prismlauncher.icns' program_info/genicons.sh
+          grep -Fq 'set -euo pipefail' program_info/genicons.sh
+          grep -Fq 'bash program_info/genicons.sh' .github/workflows/build.yml
+          grep -Fq 'Install Linux icon tooling and generate Dazzle icon' .github/workflows/build.yml
+          grep -Fq 'Install macOS icon tooling and generate Dazzle icon' .github/workflows/build.yml
           test -s program_info/dazzle-desktop.svg
           echo "Branding paths and expected output names are consistent."
